@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Javascript Nedir?</title>
+    <script src="js/site.js"></script>
+
+    <script>
+        function internalMesaj() {
+            alert("Bu kod internal yani head kisminda yazildi.");
+        }
+
+    </script>
+
+</head>
+<body>
+    <h1>Javascript Nedir?</h1>
+    <p id="mesajKutusu" style="color:red;font-size:x-large;"></p>
+    <hr />
+    <p> Javascript HTML sayfaları ile birlikte kullanılan kodlama dilidir. HTML nin yetersiz kaldığı durumlarda kodla işlem yapılmak istemdiğinde kullanılabilir. </p>
+
+    <h3> JS yazım şekilleri</h3>
+
+    <ul>
+        <li onclick="window.alert('Satir ici kod cagirildi.');"> Inline (satır içi) Kod yazımı. - Bu maddeye tıklayınız. </li>
+        <li onclick="internalMesaj();"> Internal (sayfa ici - head icinde) - Tıklayınız. </li>
+        <li onclick="Mesaj();"> External harici .js dosyasindan kod cagirma). Bu kod site.js de yazildi ve oradan cagirildi. - Tıklayınız. </li>
+    </ul>
+
+    <h3>Output - Çıktı  </h3>
+    <ul>
+        <li> alert('mesaj'); - alert komutu pop-up mesaj çıktısı üretir.  </li>
+        <li>
+            document.write('ifade');  - body' ye mesaj yazar.
+            <script>document.write('bu mesaj document.write(); ile yazdırıldı.');</script>
+        </li>
+        <li>
+            console.log('ifade');  -  developer tools içindeki konsol ekranına bilgi yazmak için kullanılır. Genellikle geliştirme aşamasında kullanılır.
+            <script>console.log('bu mesaj console.log(); ile yazdırıldı.');</script> konsol ekranınızı kontrol ediniz.
+        </li>
+        <li> Sayfa içindeki bir elemente içerik basmak. <button onclick="document.getElementById('mesajKutusu').innerHTML = '* Dikkat bu metin sonradan eklendi.<img src=js.jpg height=150px /> '; "> Tıkla </button> </li>
+    </ul>
+
+    <h3>Input - Girdi</h3>
+    <ul>
+        <li onclick="let x; x = prompt('Lütfen adınızı giriniz :','Vedat'); alert(x);"> prompt('mesaj','default deger');  komutu ile değer almak için Tıkla  </li>
+        <li> Sayfa içindeki bir elementin değerini almak. <button onclick="let deger = document.getElementById('mesajKutusu').innerHTML; alert(deger); "> Tıkla </button> </li>
+    </ul>
+    <h4>Örnek:</h4>
+    <p>Sayıları ve işleminizi girdikten sonra sonucu görmek için eşittir düğmesine basınız.</p>
+    <input type="number" value="0" min="0" id="sayi1" />
+    <select id="islem">
+        <option selected>+</option>
+        <option>-</option>
+        <option>*</option>
+        <option>/</option>
+    </select>
+    <input type="number" value="0" min="0" id="sayi2" />
+    <button style="padding:5px 25px 5px 25px;" onclick="Hesapla();" > = </button>
+    <input type="number" value="0" id="sonuc" readonly="readonly" disabled="disabled" />
+
+
+    <h2>Değişkenler</h2>
+    <p> Javascriptte 3 tip değişken tanımı vardır. </p>
+    <ol>
+        <li>var : Bu tiple tanımlanan değişkenler global değişkenlerdir. Yani sadece tanımlandıkları scope ta değil, uygulamanın tüm scope larından bu bu değişkenlere erişilebilir. Aynı scope içerisinde var ile aynı isme sahip 1 den fazla değişken tanımlanabilir. Bu durumda önceki yaratılmış olan bellekten atılır, yenisi sıfırdan yaratılır. var tipindeki değişkenin değeri istenildiği zaman değiştirilebilir. örnek : var sayi=0; sayi=35; var sayi=50;</li>
+
+        <li>let : Daha yeni bir değişken tanımlama tipidir. bildiğimiz anlamdaki gerçek değişken tanımına daha uygun bir tiptir. lokal değişken yaratır. let ile yaratılan değişken sadece tanımlandığı scope ta geçerlidir. aynı scope içinde aynı isimde tek bir değişken yaratabilir. let tipindeki değişkenin değeri istenildiği zaman değiştirilebilir. örnek : let sayi1; sayi1 = 10; </li>
+
+        <li>const : sabit yaratır. yani içine ilk tanımlama esnasında atılan veri sonradan değiştirilemez. bu nedenle const ile bir sabit yaratılırken ilk değeri atanmak zorunludur. sadece tanımlandığı scope ta geçerlidir ve aynı scope ta aynı isimde 2. bir sabit olamaz.  örnek: const pi = 3.14; </li>
+    </ol>
+    <h2>Program karar ve kontrol ifadeleri</h2>
+    <p> Programın çalışması esnasında bir karar alınması ve bu karara göre ilerlenmesi gerektiğinde, programın ne şekilde davranması gerektiğinin belirlenmesi için bu ifadeler kullanılır.  </p>
+    <ul>
+        <li>
+            if - eğer ifadesi : gelen bir değerin ya da bir koşulun sonucuna göre alternatif 2 işlemden birini çalıştırır.
+            Kullanımı : if (koşul ya da karşılaştırma ifadesi - true/false) { işlem1 - karşılaştırma sonucu true ise yapılacak işlem } else { işlem2 - karşılaştırma sonucu false ise yapılacak işlem}
+            <label>Sayfayı kapatmak istiyor musunuz?</label>
+            <select id="secim">
+                <option>Evet</option>
+                <option selected>Hayır</option>
+            </select>
+            <button onclick="Cikis();"> Tıkla </button>
+        </li>
+
+        <li>
+            nested if (iç içe if-elseif-else) ifadesi : Kontrol edilecek koşul 2 den fazla alternatife sahip ise iç içe if ile tüm alternatifleri kontrol ederiz.<br />
+
+            Kullanımı :<br />
+
+            if (karşılaştırma ifadesi - true/false) <br />
+            {true ise yapılacak işlem } <br />
+            else if (2. karşılaştırma ifadesi - true/false) <br />
+            {true ise yapılacak işlem } <br />
+            else if (3. karşılaştırma ifadesi - true/false)  <br />
+            {true ise yapılacak işlem } <br />
+            ..... <br />
+            else if (n. karşılaştırma ifadesi - true/false) <br />
+            {true ise yapılacak işlem } <br />
+            else <br />
+            { hiç bir alternatif karşılaştırma true dönmediyse yapılacak işlem } <br />
+
+            <h4>Örnek:</h4>
+            <p>Sayıları ve işleminizi girdikten sonra sonucu görmek için eşittir düğmesine basınız.</p>
+            <input type="number" value="0" min="0" id="sayi1IF" />
+            <select id="islemIF">
+                <option selected>+</option>
+                <option>-</option>
+                <option>*</option>
+                <option>/</option>
+            </select>
+            <input type="number" value="0" min="0" id="sayi2IF" />
+            <button style="padding:5px 25px 5px 25px;" onclick="HesaplaIF();"> = </button>
+            <input type="number" value="0" id="sonucIF" readonly="readonly" disabled="disabled" />
+        </li>
+
+
+    </ul>
+
+
+
+</body>
+</html>

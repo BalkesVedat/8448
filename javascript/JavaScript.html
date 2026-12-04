@@ -7,11 +7,40 @@
     <script src="js/site.js"></script>
 
     <script>
+
         function internalMesaj() {
             alert("Bu kod internal yani head kisminda yazildi.");
         }
 
+        
+
     </script>
+
+    <style>
+
+        #makale1detaylink1, #makale1detaylink2, .sss {
+            color: blue;
+            cursor: pointer;
+            font-size:x-large;
+            font-weight:800;
+        }
+
+        .sss {
+            background-color:lightgray;
+            border:1px solid black;
+        }
+
+            .sss p {
+                background-color: white;
+                display: none;
+                color: black;
+                font-size: large;
+                font-weight: 500;
+            }
+
+
+    </style>
+
 
 </head>
 <body>
@@ -57,7 +86,7 @@
         <option>/</option>
     </select>
     <input type="number" value="0" min="0" id="sayi2" />
-    <button style="padding:5px 25px 5px 25px;" onclick="Hesapla();" > = </button>
+    <button style="padding:5px 25px 5px 25px;" onclick="Hesapla();"> = </button>
     <input type="number" value="0" id="sonuc" readonly="readonly" disabled="disabled" />
 
 
@@ -85,7 +114,7 @@
         </li>
 
         <li>
-            nested if (iç içe if-elseif-else) ifadesi : Kontrol edilecek koşul 2 den fazla alternatife sahip ise iç içe if ile tüm alternatifleri kontrol ederiz.<br />
+            Nested if (iç içe if-elseif-else) ifadesi : Kontrol edilecek koşul 2 den fazla alternatife sahip ise iç içe if ile tüm alternatifleri kontrol ederiz.<br />
 
             Kullanımı :<br />
 
@@ -115,9 +144,85 @@
             <input type="number" value="0" id="sonucIF" readonly="readonly" disabled="disabled" />
         </li>
 
+        <li>Switch-case : Nested if gibi çoklu ihtimali değerlendirerek duruma göre işlem yapmayı sağlar. Bir değişkenin alabileceği farklı değerleri kontrol ederek değere göre işlem yapmak için uygun bir tercihtir. Bakınız : Yukarıdaki - Input konusu - Hesap Makinası örneği.</li>
 
     </ul>
 
+    <h2> Döngüler </h2>
+    <p> Döngü diğer programlama dillerinde de olduğu gibi bir işlemin birden fazla kere çalışmasını sağlamak için kullanılır. Örneğin: Çok sayıda input değerini işlemek, bir listedeki her bir eleman için bir işlemi uygulamak, v.b.  </p>
+    <ul>
+        <li>
+            For döngüsü : Belli bir sayıda yapılmak istenen işlemler için uygundur. Bir sayaç kullanır. Sayaç değeri için bir kısıtlama girilir. Sayaç maksimum değere ulaştığında döngüden çıkılır.<br />
+            * kullanımı : for (var i=1; i<=3; i++ ) { yapılacak işlemler; } <br />
+            Örnek : <button onclick="SayilariTopla();">Tıkla</button>
+
+
+        </li>
+        <li>
+            while döngüsü : Yapılacak işlemin bir koşula bağlı olarak tekrar tekrar çalıştırılması gerektiğinde idealdir.<br />
+            * kullanımı : while (koşul/karşılaştırma ifadesi) { işlemler; }<br />
+            Örnek : <button onclick="NotHesapla();"> Tıkla </button>
+        </li>
+        <li>
+            Array.foreach metodu : Bir dizi (array) değişkeninin içindeki değerlerin her biri için işlem yapar.
+            <br /> Örn : <button onclick="DiziListele();"> Tıkla </button>
+        </li>
+
+
+    </ul>
+
+    <h2> Sayfa ve nesnelerle çalışma :</h2>
+    <p id="makale1">
+        Video, size görüşünüzü kanıtlamak için güçlü bir yol sunar. Çevrimiçi Video'ya tıkladığınızda, eklemek istediğiniz videoya ait ekleme kodunu yapıştırabilirsiniz. Belgenize en iyi uyan videoyu çevrimiçi olarak aramak için bir anahtar sözcük de yazabilirsiniz. <span id="makale1detaylink1" onclick="Makale1DetayGoster();"> devamı ...</span>
+        <span id="makale1detay" style="display:none">
+            Word, belgenizin profesyonelce üretilmiş görünmesini sağlamak için birbirini tamamlayan üst bilgi, alt bilgi, kapak sayfası ve metin kutusu tasarımları sağlar. Örneğin, birbiriyle uyumlu bir kapak sayfası, başlık ve kenar çubuğu ekleyebilirsiniz. Ekle'ye tıklayın ve ardından farklı galerilerden eklemek istediğiniz öğeleri seçin. <br /> <span id="makale1detaylink2" onclick="Makale1DetayGizle();">Gizle</span>
+        </span>
+    </p>
+
+
+    <h2 class="sss" >
+        Soru1 : şfk sşlkfslk fşls kfşlskfşlk fs fk
+
+        <p>
+            Video, size görüşünüzü kanıtlamak için güçlü bir yol sunar. Çevrimiçi Video'ya tıkladığınızda, eklemek istediğiniz videoya ait ekleme kodunu yapıştırabilirsiniz. Belgenize en iyi uyan videoyu çevrimiçi olarak aramak için bir anahtar sözcük de yazabilirsiniz.
+        </p>
+    </h2>
+
+
+    <h2 class="sss" >
+        Soru2 : ulhlkkj jkl jljk lj kljklkjljkl
+
+        <p>
+            Video, size görüşünüzü kanıtlamak için güçlü bir yol sunar. Çevrimiçi Video'ya tıkladığınızda, eklemek istediğiniz videoya ait ekleme kodunu yapıştırabilirsiniz. Belgenize en iyi uyan videoyu çevrimiçi olarak aramak için bir anahtar sözcük de yazabilirsiniz.
+        </p>
+    </h2>
+
+    <h2 class="sss" >
+        Soru3 : kkkkkkkkkkkkkkkkkkkkkkkk
+
+        <p>
+            Video, size görüşünüzü kanıtlamak için güçlü bir yol sunar. Çevrimiçi Video'ya tıkladığınızda, eklemek istediğiniz videoya ait ekleme kodunu yapıştırabilirsiniz. Belgenize en iyi uyan videoyu çevrimiçi olarak aramak için bir anahtar sözcük de yazabilirsiniz.
+        </p>
+    </h2>
+
+    <h2 class="sss" >
+        Soru4 : hhhhhhhhhhhhhhhhhhhhhhhhhhh
+
+        <p>
+            Video, size görüşünüzü kanıtlamak için güçlü bir yol sunar. Çevrimiçi Video'ya tıkladığınızda, eklemek istediğiniz videoya ait ekleme kodunu yapıştırabilirsiniz. Belgenize en iyi uyan videoyu çevrimiçi olarak aramak için bir anahtar sözcük de yazabilirsiniz.
+        </p>
+    </h2>
+
+
+    <button id="btnDelegeTest"> Tıkla </button>
+
+
+    <br /><br /><br /><br /><br /><br /><br /><br />
+
+    <script>
+       // alert("mesaj1");
+      
+    </script>
 
 
 </body>
